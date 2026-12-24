@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>농장</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#d9152f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="농장">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;box-sizing:border-box;background:#d9152f;color:#fff;font:17px/1.6 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;text-align:center;word-break:keep-all}
+img{width:min(64vw,260px);height:auto}
+a{display:block;padding:14px 36px;border-radius:14px;background:#fff;color:#b50f26;font-size:19px;font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+p{margin:0}
+</style>
+</head>
+<body>
+<img src="icon-512.png" alt="농장" width="260" height="260">
+<a id="open" href="https://claude.ai/artifact/A5QHXEhwKaqrYRxkrrXsVy">농장 열기</a>
+<p id="tip">공유 버튼을 누르고<br>"홈 화면에 추가"를 선택하세요</p>
+<script>
+// 홈 화면에서 열면 바로 웹앱으로 간다. 처음 방문하면 주소에 ?home을 붙여 두어, 홈 화면에 추가한 주소가 바로 열리게 한다.
+const home = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || location.search === '?home';
+if (home) {
+  document.getElementById('tip').hidden = true;
+  location.assign(document.getElementById('open').href);
+} else {
+  history.replaceState(null, '', '?home');
+}
+</script>
+</body>
+</html>
