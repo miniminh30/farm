@@ -53,6 +53,36 @@ async function offerImport() {
     el('imp').hidden = !all.every(s => s.empty);
   } catch (e) { const m = el('msg'); m.textContent = msg(e, '저장소를 확인하지 못했습니다'); m.className = 'bad'; }
 }
+// 백업: 모두 읽어 파일 하나로 만든다. 휴대폰은 공유 창에서 "파일에 저장", 컴퓨터는 내려받기
+let bakFile = null, bakBusy = false;
+const bakSay = t => { el('bak').textContent = t; };
+el('bak').onclick = async () => {
+  if (bakBusy) return;
+  bakBusy = true;
+  try {
+    if (!bakFile) {
+      bakSay('읽는 중');
+      const all = await Promise.all(COLS.map(c => db.collection(c).get({ source: 'server' })));
+      const data = Object.fromEntries(COLS.map((c, i) => [c, Object.fromEntries(all[i].docs.map(d => [d.id, d.data()]))]));
+      const n = all.reduce((a, s) => a + s.size, 0), d = new Date(), p = x => String(x).padStart(2, '0');
+      const name = `farm-backup-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`;
+      bakFile = { n, file: new File([JSON.stringify({ farm: 1, data })], name, { type: 'application/json' }) };
+    }
+    const { n, file } = bakFile;
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
+    else {
+      const a = document.createElement('a'), u = URL.createObjectURL(file);
+      a.href = u; a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+    }
+    bakFile = null; bakSay(`${n}개 백업함`); setTimeout(() => bakSay('백업'), 7000);
+  } catch (e) {
+    // 읽는 사이 누른 효과가 끝나면 iPhone이 공유 창을 막는다. 읽은 파일을 두고 한 번 더 누르게 한다
+    if (bakFile && e?.name === 'NotAllowedError') bakSay('한 번 더 눌러 저장');
+    else { bakFile = null; bakSay(e?.name === 'AbortError' ? '백업' : '백업하지 못했습니다. 다시 눌러 주세요'); }
+  }
+  bakBusy = false;
+};
+el('ifile').onchange = async e => { const f = e.target.files[0]; if (f) el('itext').value = await f.text(); };
 el('imp').onclick = () => { el('ierr').textContent = ''; el('idlg').showModal(); };
 el('icancel').onclick = () => el('idlg').close();
 el('iform').onsubmit = async e => {
@@ -75,7 +105,7 @@ el('iform').onsubmit = async e => {
     // 서버에서 다시 읽어 개수를 맞춰 본다
     const n = (await Promise.all(COLS.map(c => db.collection(c).get({ source: 'server' })))).reduce((a, s) => a + s.size, 0);
     if (n < rows.length) throw Error('count');
-    el('itext').value = ''; el('idlg').close(); el('imp').hidden = true;
+    el('itext').value = el('ifile').value = ''; el('idlg').close(); el('imp').hidden = true;
     el('tt').textContent = `${rows.length}개를 모두 옮겼습니다`; el('undo').hidden = true; el('toast').hidden = false;
     setTimeout(() => el('toast').hidden = true, 7000);
   } catch (x) { say(msg(x, '다 넣지 못했습니다. 저장을 다시 눌러 주세요')); }
