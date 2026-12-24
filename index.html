@@ -166,6 +166,8 @@ header{gap:8px 2px;padding-top:12px}h1{font-size:27px}.go{margin-left:auto}#seg{
 .ag section{grid-template-columns:44px minmax(0,1fr);gap:4px 8px}
 dialog{margin-bottom:12px}}
 /* 로그인 */
+#logout{min-height:44px;padding:0 4px;font-size:13px;color:var(--mute);opacity:.6}
+@media(max-width:640px){header{position:relative;padding-top:24px}#logout{position:absolute;top:14px;right:16px}}
 .locked #app{display:none}
 #login{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:340px;margin:auto;padding:24px}
 #login img{width:150px;height:150px;border-radius:33px;margin:0 auto 14px}
@@ -177,8 +179,8 @@ dialog{margin-bottom:12px}}
 <header><div class="brand" id="brand"></div><h1 id="ttl">캘린더</h1>
 <div class="go"><button id="prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="today">오늘</button><button id="next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div id="seg" role="group" aria-label="보기 방식"><button data-v="week">주</button><button data-v="month">월</button><button data-v="gapv">간격</button><button data-v="seat">자리</button><button data-v="grad">졸업생</button></div>
-<button id="add" aria-label="일정 추가" disabled><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></header>
-<div id="bar"><button id="uni" class="pill" aria-pressed="false">전체 대학 실기일정</button><button id="copy" class="pill" hidden>지난주 복사</button><button id="imp" class="pill" hidden>예전 데이터 넣기</button><button id="bak" class="pill">백업</button><button id="logout" class="pill">로그아웃</button><span id="keys"></span><span id="msg" role="status">불러오는 중</span></div>
+<button id="add" aria-label="일정 추가" disabled><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="logout">로그아웃</button></header>
+<div id="bar"><button id="uni" class="pill" aria-pressed="false">전체 대학 실기일정</button><button id="copy" class="pill" hidden>지난주 복사</button><button id="imp" class="pill" hidden>예전 데이터 넣기</button><button id="bak" class="pill">백업</button><span id="keys"></span><span id="msg" role="status">불러오는 중</span></div>
 <main id="view"></main></section></div>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo">되돌리기</button></div>
 <div id="sp" hidden role="dialog" aria-label="자리"><form id="sf"><input id="sn" maxlength="12" autocomplete="off" aria-label="이름" placeholder="비워 두면 빈자리"><div id="sk"><button type="button" data-t="s">학생</button><button type="button" data-t="t">선생님</button><button type="button" data-t="e">비품</button></div><div id="sm"><button type="button" id="sx">비우기</button><button type="button" id="sw">자리 바꾸기</button><button class="ok">확인</button></div></form><div id="si"></div><form id="smf"><input id="sq" maxlength="300" autocomplete="off" aria-label="학생 메모" placeholder="메모 적기 (예: 3시 상담)"><button aria-label="메모 넣기">+</button></form></div><datalist id="s0"></datalist><datalist id="s1"></datalist><datalist id="s2"></datalist>
